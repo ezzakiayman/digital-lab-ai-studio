@@ -1,6 +1,6 @@
 {
   "format": "digital-lab-github-source-v1",
-  "createdUtc": "2026-11-30T09:39:15.461624+00:00",
+  "createdUtc": "2026-11-30T09:52:25.645281+00:00",
   "includesProductionMedia": false,
   "includesCredentials": false,
   "includesPrivateDictionaries": false,
@@ -41,8 +41,8 @@
     },
     {
       "path": "PROJECT_HANDOFF.md",
-      "bytes": 159241,
-      "sha256": "d94209e1d1c6cda4f26d74ae78595b014339949c84635561c776971e35ae9519"
+      "bytes": 160628,
+      "sha256": "5952af7fb8b719210060f7723bb2802bff1be61b2074e222dd851d3ded0a01f7"
     },
     {
       "path": "README.md",
@@ -941,8 +941,8 @@
     },
     {
       "path": "skill/digital-lab-project/references/github-reuse.md",
-      "bytes": 8218,
-      "sha256": "422839f4c554a6bf227a57f518bb64647396d29d268b38fceedf0cf411913335"
+      "bytes": 8873,
+      "sha256": "12d19dbf18fca924b908baf680219394cb8b9733279e8fcb1878b1503cd43202"
     },
     {
       "path": "skill/digital-lab-project/references/inspector-notes-2026-11-24.md",
@@ -1985,5 +1985,5 @@
       "sha256": "68acb09f4f6bcb828ebf61555d9ab9d3d31e61f9dad7a59b8a1f67f06ebd78f6"
     }
   ],
-  "totalBytes": 5327296
+  "totalBytes": 5329338
 }

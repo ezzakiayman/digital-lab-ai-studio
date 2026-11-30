@@ -38,3 +38,11 @@ Pour transmettre la méthode, fournir en privé le studio versionné avec ses de
 ## Reprise dans Codex Cloud
 
 Pour reprendre sur Codex Cloud, ouvrir un nouveau chat dans un environnement Cloud et utiliser le prompt de docs/codex-cloud.md. Le prompt reprend la branche publiée, le handoff et les deux compétences. Vérifier le checkout et la démonstration avant de produire. Les médias privés et les accès Google nécessitent leur propre configuration. Le statut de la surveillance locale doit être vérifié avant d’en configurer une autre.
+
+Le 30 novembre 2026, le commit 7d225cb a passé npm ci, les 21 tests, TypeScript et doctor --portable sous Debian 13 avec Node 24.22.3. Si le téléchargement direct du navigateur Remotion échoue dans Codex Cloud, relancer avec le proxy hérité et des dossiers XDG inscriptibles. Commande vérifiée dans cette session :
+
+```sh
+NODE_USE_ENV_PROXY=1 XDG_CACHE_HOME=/tmp/digital-lab-cache XDG_CONFIG_HOME=/tmp/digital-lab-config npm run render:demo
+```
+
+Le MP4 de démonstration a été décodé intégralement et sa piste AAC est silencieuse. Voir PROJECT_HANDOFF.md pour les mesures et les éléments nécessaires à une reprise de production.

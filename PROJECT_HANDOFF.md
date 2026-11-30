@@ -776,3 +776,11 @@ La VDP4 V2 de 2AC, semaine 1, reste le cas testé. Un ZIP de contrôle a été r
 ## Reprise Codex Cloud préparée · 30 novembre 2026
 
 Le dépôt public et sa branche codex/portable-studio ont été vérifiés à la révision 5b99bf0. Le guide docs/codex-cloud.md fournit le prompt de reprise et les contrôles initiaux. Codex Desktop liste un environnement par défaut sans dépôt associé. La commande Cloud disponible sur le poste a répondu qu’aucun environnement n’était disponible dans son espace de travail, et le navigateur a demandé une connexion. Le lancement de la nouvelle tâche Cloud reste à effectuer dans un client connecté. Aucun contrôle de rendu n’a encore été exécuté dans le Cloud.
+
+## Reprise Codex Cloud vérifiée · 30 novembre 2026
+
+Branche codex/portable-studio, HEAD et branche distante vérifiés au commit 7d225cb9c5ff871aedf72bc43dfa85e0c48f575f. Clone conservé dans /workspace/digital-lab-ai-studio. Debian 13 x86-64, Node 24.22.3, npm 11.19.1 et FFmpeg 7.1.5. npm ci a installé 271 paquets avec un avertissement sur le script postinstall esbuild. Les 21 tests, TypeScript et le diagnostic portable passent.
+
+Le premier rendu a échoué à la connexion directe au serveur de téléchargement du navigateur Remotion. La relance de npm run render:demo avec NODE_USE_ENV_PROXY=1 et des dossiers XDG inscriptibles sous /tmp a réussi. outputs/demo/lesson-1.mp4 contient 360 images H.264 1920 × 1080 à 30 i/s avec AAC stéréo 48 kHz à silence PCM exact et dure 12,011 s. Décodage intégral et inspection des images 0, 165 et 270 réussis. SHA-256 576311e04613cd5f270240e617ddb058344de56de2347ba6eb75caa346b364e1.
+
+Une reprise de production requiert le storyboard et les médias privés de la version, les polices approuvées et une comparaison de la leçon témoin. Le diagnostic ne détecte aucun secret Gemini ou ElevenLabs. Configurer le fournisseur approuvé si une nouvelle prise est nécessaire. Accès Google et surveillance séparés. Le contrôle d’ouverture du .aep se fait sur le poste Adobe. Seule la démonstration technique a été rendue.
