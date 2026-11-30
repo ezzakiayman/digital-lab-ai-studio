@@ -772,3 +772,7 @@ Le kit privé de passation prend pour témoin 1AC semaine 3 VDP1 V5. Il réunit 
 Chaque nouvelle vidéo VM ou VDP et chaque révision livrée comprend désormais une étape de génération du projet source modifiable après vérification du MP4. La remise privée inclut le .aep de la même version, ses médias, ses repères et un guide d’ouverture. L’archive est contrôlée après extraction. La règle est enregistrée dans AGENTS.md, le guide de production et la compétence Digital Lab.
 
 La VDP4 V2 de 2AC, semaine 1, reste le cas testé. Un ZIP de contrôle a été recréé à partir du dossier de remise. Le contrôle après extraction retrouve les 10 séquences, les 33 repères et les 10 WAV identiques. Vérifier les composants de chaque nouvelle leçon et adapter les scripts de capture et de collecte. La lecture dans Adobe reste à contrôler sur un poste de montage.
+
+## Reprise Codex Cloud préparée · 30 novembre 2026
+
+Le dépôt public et sa branche codex/portable-studio ont été vérifiés à la révision 5b99bf0. Le guide docs/codex-cloud.md fournit le prompt de reprise et les contrôles initiaux. Codex Desktop liste un environnement par défaut sans dépôt associé. La commande Cloud disponible sur le poste a répondu qu’aucun environnement n’était disponible dans son espace de travail, et le navigateur a demandé une connexion. Le lancement de la nouvelle tâche Cloud reste à effectuer dans un client connecté. Aucun contrôle de rendu n’a encore été exécuté dans le Cloud.

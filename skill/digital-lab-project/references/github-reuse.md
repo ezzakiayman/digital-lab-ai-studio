@@ -34,3 +34,7 @@ Pour retrouver une leçon précise, identifier sa version validée et son entré
 ## Passation à un collaborateur avec une leçon témoin
 
 Pour transmettre la méthode, fournir en privé le studio versionné avec ses deux compétences, une timeline de production, les prises vocales qu’elle référence et le MP4 livré de la même révision. Placer le MP4 témoin dans un dossier distinct de la sortie de rendu. Une première reproduction avec les prises existantes permet de vérifier la charte, la voix et la synchronisation avant de passer à un nouveau PPTX. Le kit collaborateur du 27 novembre utilise 1AC semaine 3 VDP1 V5, sept WAV, 3 682 images à 30 i/s, et quatre images de contrôle aux indices 446, 2628, 3007 et 3125. Les personnes autorisées échangent les médias par un canal privé. Pour une nouvelle leçon, fournir son storyboard et le profil vocal validé pour cette leçon.
+
+## Reprise dans Codex Cloud
+
+Pour reprendre sur Codex Cloud, ouvrir un nouveau chat dans un environnement Cloud et utiliser le prompt de docs/codex-cloud.md. Le prompt reprend la branche publiée, le handoff et les deux compétences. Vérifier le checkout et la démonstration avant de produire. Les médias privés et les accès Google nécessitent leur propre configuration. Le statut de la surveillance locale doit être vérifié avant d’en configurer une autre.

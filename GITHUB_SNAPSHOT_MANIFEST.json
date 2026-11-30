@@ -1,6 +1,6 @@
 {
   "format": "digital-lab-github-source-v1",
-  "createdUtc": "2026-11-27T16:58:35.593333+00:00",
+  "createdUtc": "2026-11-30T09:39:15.461624+00:00",
   "includesProductionMedia": false,
   "includesCredentials": false,
   "includesPrivateDictionaries": false,
@@ -41,8 +41,8 @@
     },
     {
       "path": "PROJECT_HANDOFF.md",
-      "bytes": 158597,
-      "sha256": "cc05fcee3ad5008d60f6c20a0f1153c9c6089ccf84a803ccd2dc77a5d1f7f828"
+      "bytes": 159241,
+      "sha256": "d94209e1d1c6cda4f26d74ae78595b014339949c84635561c776971e35ae9519"
     },
     {
       "path": "README.md",
@@ -68,6 +68,11 @@
       "path": "docs/charter.md",
       "bytes": 4030,
       "sha256": "ba12f1f98bf460d626b0a9ff582a62c786f2c4d290bd2d9ecc3d61c4b45775da"
+    },
+    {
+      "path": "docs/codex-cloud.md",
+      "bytes": 2302,
+      "sha256": "a3f01e93f34dc344ad239bf9c36949a34b198f32d260b9529deb09e7a32e7f9f"
     },
     {
       "path": "docs/comparison-review.md",
@@ -936,8 +941,8 @@
     },
     {
       "path": "skill/digital-lab-project/references/github-reuse.md",
-      "bytes": 7744,
-      "sha256": "9d59c82e5042f7c6ddc8054c2ea1efb2a742fc17074e92ce0794ca798abfc4ce"
+      "bytes": 8218,
+      "sha256": "422839f4c554a6bf227a57f518bb64647396d29d268b38fceedf0cf411913335"
     },
     {
       "path": "skill/digital-lab-project/references/inspector-notes-2026-11-24.md",
@@ -1980,5 +1985,5 @@
       "sha256": "68acb09f4f6bcb828ebf61555d9ab9d3d31e61f9dad7a59b8a1f67f06ebd78f6"
     }
   ],
-  "totalBytes": 5323876
+  "totalBytes": 5327296
 }
