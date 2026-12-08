@@ -1,3 +1,5 @@
+Current rendering rules (2026-12-08) in [Adaptive teaching pace](docs/adaptive-pacing.md) supersede older timing and VDP punctuation examples.
+
 # Digital Lab — handoff, 2026-11-02
 
 ## Delivered and verified

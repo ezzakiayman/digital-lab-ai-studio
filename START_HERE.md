@@ -1,3 +1,5 @@
+Current rendering rules (2026-12-08) in [Adaptive teaching pace](docs/adaptive-pacing.md) supersede older timing and VDP punctuation examples.
+
 # Démarrage depuis GitHub
 
 Pour le dépôt privé et un autre compte, suivre **docs/github-reuse.md**. Le clone GitHub contient les sources, les deux compétences et une démonstration silencieuse ; les médias de production et les anciens installateurs mentionnés ci-dessous ne sont pas inclus.

@@ -57,7 +57,7 @@ For every Digital Lab storyboard, the top green production strip is voice-over o
 
 The first section is **Déclaration de l’objectif**. Reuse the original blue target and orange dart. See [the current objective rules](references/digital-lab-objectives.md).
 
-Start with the complete objective centred, then slide it to the top before the keyword explanations. Every teaching box heading ends with a spaced colon, including « Définition : », « Exemple : », « Propriété : », « Synthèse : » and « Vocabulaire : ». Animate the title badge and frame in together with a smooth, coordinated entrance before revealing the content.
+Start with the complete objective centred, then slide it to the top before the keyword explanations. Use clean VDP headings without trailing colons or ellipses. Animate the title badge and frame in together with a smooth, coordinated entrance before revealing the content.
 
 Keep every objective word the same dark navy throughout. Use only a coloured underline and one straight vertical arrow from the underline’s midpoint to the explanation directly below. Keep the established colour order red, green, purple, then amber. Balance the title inside the banner with space for the original target. Prefer one readable line and use two balanced lines when needed. Adjust the font size for the whole title as needed and keep it uniform across words and lines with natural proportions. Choose a layout that leaves each arrow’s vertical path clear of other text.
 

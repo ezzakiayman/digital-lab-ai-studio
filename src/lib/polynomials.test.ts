@@ -20,6 +20,6 @@ test('Objective starts centred, moves monotonically upwards, settles before expl
  assert.equal(objectiveEntrance(237,240).offsetY,0);assert.equal(objectiveEntrance(237,240).settled,true);
  assert.equal(objectiveEntrance(0,240,'single-line').offsetY+150+220/2,540);
 });
-test('Headers receive exactly one final spaced colon',()=>{
- for(const input of ['Exemple','Définition :','Propriété:','Synthèse  : '])assert.match(headingLabel(input),/^[^:]+ :$/);
+test('VDP titles retain meaningful punctuation only',()=>{
+ for(const [input,expected] of [['Définition…','Définition'],['Propriété 2 :','Propriété 2'],['مثال...','مثال'],['Pourquoi ?','Pourquoi ?'],['ما هي؟','ما هي؟'],['Exemple : 2,5','Exemple : 2,5']])assert.equal(headingLabel(input),expected);
 });

@@ -1,3 +1,4 @@
+import {headingLabel} from '../lib/presentation';
 import React from 'react';
 import {AbsoluteFill,Audio,Sequence,staticFile,useCurrentFrame} from 'remotion';
 import {Timeline} from '../lib/timeline';
@@ -21,7 +22,7 @@ const Property:React.FC<{scene:Extract<Timeline['scenes'][number],{type:'propert
  return <AbsoluteFill style={{background:'white',fontFamily:charter.font,color:charter.ink}}>
   <svg width="1920" height="1080" viewBox="0 0 1920 1080">
    <rect x="194" y="111" width="1543" height="90" rx="30" fill={charter.turquoise}/>
-   <text x="233" y="175" fill="white" fontSize="64" fontWeight="700" letterSpacing="0.9">{scene.title}</text>
+   <text x="233" y="175" fill="white" fontSize="64" fontWeight="700" letterSpacing="0.9">{headingLabel(scene.title)}</text>
    {frame>=15&&<g>
     <rect x="169" y="279" width="1599" height="277" rx="21" fill="white" stroke={charter.turquoise} strokeWidth="7"/>
     {active('condition')&&<path d="M251 309 L868 313 L868 416 L251 412 Z" fill={charter.highlight}/>}

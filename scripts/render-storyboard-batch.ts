@@ -1,3 +1,4 @@
+import {prepareTeachingTimeline} from './prepare-teaching';
 import {bundle} from '@remotion/bundler';
 import {renderMedia, renderStill, selectComposition} from '@remotion/renderer';
 import {execFileSync} from 'node:child_process';
@@ -92,12 +93,16 @@ if(deliveryArgs.length){
   }
  }
 }
+
+const stems=(selected.length?selected:Object.keys(lessons).filter(stem=>!stem.endsWith('-review')&&stem!=='signed-addition'&&!stem.startsWith('n3-sem3-')&&!stem.startsWith('n1-sem2-')&&!stem.startsWith('n2-sem1-')&&!stem.startsWith('n1-sem3-')&&!stem.startsWith('n3-sem4-'))) as Lesson[];
+const prepared=new Map<Lesson,ReturnType<typeof prepareTeachingTimeline>>();
+for(const stem of stems)prepared.set(stem,prepareTeachingTimeline(JSON.parse(await readFile(`src/video/${stem}-lesson.json`,'utf8'))));
 const serveUrl=await bundle({entryPoint:path.resolve('src/video/index.ts')});
-for(const stem of (selected.length?selected:Object.keys(lessons).filter(stem=>!stem.endsWith('-review')&&stem!=='signed-addition'&&!stem.startsWith('n3-sem3-')&&!stem.startsWith('n1-sem2-')&&!stem.startsWith('n2-sem1-')&&!stem.startsWith('n1-sem3-')&&!stem.startsWith('n3-sem4-'))) as Lesson[]){
+for(const stem of stems){
  const {folder,file}=lessons[stem];
  const out=path.join('outputs',folder);
  await mkdir(out,{recursive:true});
- const timeline=timelineSchema.parse(JSON.parse(await readFile(`src/video/${stem}-lesson.json`,'utf8')));
+ const timeline=prepared.get(stem)!;
  const inputProps={timeline};
  const composition=await selectComposition({serveUrl,id:'DigitalLab',inputProps});
  const options={serveUrl,composition,inputProps};

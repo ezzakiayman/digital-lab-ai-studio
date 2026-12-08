@@ -44,7 +44,7 @@ export function PolynomialSubtraction({scene}:{scene:Scene}){
  const frame=useCurrentFrame(),at=(i:number)=>scene.beats[i].from;
  const stage=scene.beats.reduce((n,b)=>frame>=b.from?b.stage:n,0);
  const cue=(name:string,fallback:number)=>scene.cues[name]??fallback;
- const show=(start:number,node:React.ReactNode)=><g opacity={easeReveal(frame,Math.max(13,start),14)}>{node}</g>;
+ const show=(start:number,node:React.ReactNode)=><g opacity={easeReveal(frame,Math.max(13,start),20)}>{node}</g>;
  const label=(x:number,y:number,t:string,size=56,fill=charter.ink)=>
   <text x={x} y={y} textAnchor="middle" fontSize={size} fill={fill} fontWeight="700">{t}</text>;
  const step=(text:string,y:number)=>label(960,y,text,53,'#263956');

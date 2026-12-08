@@ -1,6 +1,4 @@
-"""Add short reflection pauses only in inter-idea gaps, without changing speech rate/pitch.
-Original Gemini WAVs and alignments remain untouched. Word times shift by inserted silence.
-"""
+"""Adaptive pacing by default. Keep the historic algorithm for explicit reproductions."""
 import hashlib,json,wave,argparse
 from pathlib import Path
 from speech_pause import quiet_cut
@@ -8,6 +6,13 @@ p=argparse.ArgumentParser();p.add_argument('--plan',default='src/video/n3-plan.j
 if args.gap_seconds is not None and not 0 < args.gap_seconds <= 3:p.error('--gap-seconds must be in (0, 3]')
 root=Path('public')/args.audio_dir;(root/'alignment').mkdir(parents=True,exist_ok=True)
 plan=json.loads(Path(args.plan).read_text(encoding='utf-8'));report=[]
+import os
+if os.environ.get('DIGITAL_LAB_KEEP_TIMING')!='1':
+ from adaptive_pacing import process
+ report=process(plan,root,args.gap_seconds)
+ Path(args.output).write_text(json.dumps(plan,ensure_ascii=False,indent=2),encoding='utf-8')
+ print('Adaptive pacing',len(report),'scenes, review skipped cuts in',root/'pacing-report.json')
+ raise SystemExit(0)
 for scene in plan['scenes']:
  source=Path('public')/scene['audio'];alignment=json.loads((source.parent/'alignment'/(scene['id']+'.json')).read_text(encoding='utf-8'))
  assert alignment['signature']==hashlib.sha256(source.read_bytes()+scene['narration'].encode('utf-8')).hexdigest()

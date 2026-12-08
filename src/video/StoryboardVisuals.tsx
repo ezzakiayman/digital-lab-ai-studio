@@ -11,7 +11,7 @@ export const easeReveal=(frame:number,start:number,length=16)=>interpolate(frame
 });
 
 export function TeachingEntrance({frame,children}:{frame:number;children:React.ReactNode}){
- const progress=easeReveal(frame,0,13);
+ const progress=easeReveal(frame,0,21);
  return <g opacity={.2+.8*progress} transform={`translate(0 ${12*(1-progress)})`}>{children}</g>;
 }
 
@@ -52,7 +52,7 @@ export function LinkedObjective({frame,title,measure,size,links,fadeBeforeNext=f
    const left=x+from*scale, right=left+width*scale, mid=(left+right)/2;
    const color=objectiveColor(index), next=links[index+1]?.start;
    const fadeStart=end!==undefined?end-12:next===undefined?undefined:next-(fadeBeforeNext?12:0);
-   const opacity=easeReveal(frame,start,8)*(fadeStart===undefined?1:1-easeReveal(frame,fadeStart,12));
+   const opacity=easeReveal(frame,start,12)*(fadeStart===undefined?1:1-easeReveal(frame,fadeStart,12));
    return <g data-link-index={index} key={index} opacity={opacity}>
     <g fill="none" stroke={color} strokeWidth="4">
      <path d={`M${left} 303 H${right}`} pathLength="1" strokeDasharray="1" strokeDashoffset={1-easeReveal(frame,start,14)}/>

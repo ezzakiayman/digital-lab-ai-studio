@@ -105,10 +105,11 @@ function VisualItem({item, frame, beats, anchor=0, relative=false}: {
  const repeat=item.repeatPulse&&pulseAt!==undefined&&frame>=pulseAt;
  const pulse=pulseAt===undefined ? 0 : repeat ? Math.sin(Math.PI*((frame-pulseAt)%48)/48) : Math.sin(Math.PI*easeReveal(frame,pulseAt-1,26));
  const end=item.toFrame??(item.to===undefined?undefined:beats[item.to].from);
- const opacity=(start===0?1:easeReveal(frame,start-1,13))*(end===undefined?1:1-easeReveal(frame,end-1,9))*(repeat?1-.22*pulse:1);
- const x=anchor+item.x+(item.moveFrom===undefined?0:(item.moveFrom-item.x)*(1-easeReveal(frame,start,33)));
+ const opacity=(start===0?1:easeReveal(frame,start-1,Math.min(19,Math.max(2,((end??start+40)-start)*.55))))*(end===undefined?1:1-easeReveal(frame,end-1,9))*(repeat?1-.22*pulse:1);
+ const x=anchor+item.x+(item.moveFrom===undefined?0:(item.moveFrom-item.x)*(1-easeReveal(frame,start,40)));
  const {y,size,value,weight,color,kind}=item;
- const scale=1+.10*pulse;
+ const scale=1+.055*pulse;
+ const accent=kind==='text'&&!color&&pulse>.12?'#087F71':color;
  if (opacity===0) return null;
  let content:React.ReactNode;
  switch(kind){
@@ -177,7 +178,7 @@ function VisualItem({item, frame, beats, anchor=0, relative=false}: {
    break;
   default:
    content=<text x={x} y={y} textAnchor="middle" dominantBaseline="central" fontSize={size} xmlSpace="preserve"
-    fontWeight={weight??400} fill={color} direction={item.rtl?'rtl':undefined} unicodeBidi={item.rtl?'plaintext':undefined}>{value}</text>;
+    fontWeight={weight??400} fill={accent} direction={item.rtl?'rtl':undefined} unicodeBidi={item.rtl?'plaintext':undefined}>{value}</text>;
  }
  return <g data-vdp-visual={kind} opacity={opacity}
   transform={scale===1?undefined:'translate('+x+' '+y+') scale('+scale+') translate('+(-x)+' '+(-y)+')'}>{content}</g>;
@@ -197,7 +198,7 @@ function Pronunciation({scene, frame}: {scene:Scene; frame:number}) {
    {syllables.map((part,i)=>{
     const width=part.length*64;
     const start=scene.beats[i+1].from;
-    const reveal=easeReveal(frame,start-1,13);
+    const reveal=easeReveal(frame,start-1,Math.min(16,Math.max(2,(scene.beats[i+2].from-start)*.55)));
     const x=cursor+width/2;
     cursor+=width+86;
     return <g key={i} opacity={reveal} transform={'translate(0 '+(11*(1-reveal))+')'} fill={syllableColors[i%syllableColors.length]}>
@@ -241,8 +242,6 @@ export function VdpSequence({scene}: {scene:Scene}) {
  return <TeachingVideo frame={frame} audio={scene.audio} title={scene.kind==='open'?undefined:scene.title}>
   {scene.pronunciation && <Pronunciation scene={scene} frame={frame}/>}
   {scene.art.map((item,i)=><VisualItem key={i} item={item} frame={frame} beats={scene.beats}/>)}
-  {scene.transition && frame<13 && <rect width="1920" height="1080" fill="black" opacity={1-easeReveal(frame,0,13)}/>}
+  {scene.transition && frame<20 && <rect width="1920" height="1080" fill="white" opacity={.42*(1-easeReveal(frame,0,20))}/>}
  </TeachingVideo>;
 }
-
-

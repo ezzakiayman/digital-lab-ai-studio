@@ -1,3 +1,4 @@
+import {prepareTeachingTimeline} from './prepare-teaching';
 import {bundle} from '@remotion/bundler';
 import {renderMedia,renderStill,selectComposition} from '@remotion/renderer';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
@@ -5,7 +6,7 @@ import path from 'node:path';
 import {duration,timelineSchema} from '../src/lib/timeline';
 async function main(){
  const out='outputs/n3-sem2-vdp3';await mkdir(out,{recursive:true});
- const timeline=timelineSchema.parse(JSON.parse(await readFile('src/video/fractions-lesson.json','utf8')));
+ const timeline=prepareTeachingTimeline(JSON.parse(await readFile('src/video/fractions-lesson.json','utf8')));
  const serveUrl=await bundle({entryPoint:path.resolve('src/video/index.ts')});
  const inputProps={timeline},composition=await selectComposition({serveUrl,id:'DigitalLab',inputProps});const options={serveUrl,composition,inputProps};
  let from=0;const frames=[];

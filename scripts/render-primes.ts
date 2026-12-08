@@ -1,3 +1,4 @@
+import {prepareTeachingTimeline} from './prepare-teaching';
 import {bundle} from '@remotion/bundler';
 import {renderMedia,renderStill,selectComposition} from '@remotion/renderer';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
@@ -9,7 +10,7 @@ async function main(){
  const videoOnly=process.argv.includes('--video-only'),revised=review||process.argv.includes('--revised'),keyframes=process.argv.includes('--keyframes');
  const out=review?'outputs/n3-sem2-vdp1-2026-11-12':revised?'outputs/n3-sem2-vdp1-2026-11-10':process.argv.includes('--v4')?'outputs/n3-sem2-vdp1-v4':process.argv.includes('--v3')?'outputs/n3-sem2-vdp1-v3':process.argv.includes('--revision')?'outputs/n3-sem2-vdp1-v2':'outputs/n3-sem2-vdp1';await mkdir(out,{recursive:true});
  const stem=review?'primes-review':revised?'primes-v2':'primes';
- const timeline=timelineSchema.parse(JSON.parse(await readFile(`src/video/${stem}-lesson.json`,'utf8')));
+ const timeline=prepareTeachingTimeline(JSON.parse(await readFile(`src/video/${stem}-lesson.json`,'utf8')));
  const filename=revised?'P1_MATHS_N3_SEM2_VDP1.mp4':'Digital-Lab-3AC-Nombres-premiers.mp4';
  const serveUrl=await bundle({entryPoint:path.resolve('src/video/index.ts')});
  const inputProps={timeline};const composition=await selectComposition({serveUrl,id:'DigitalLab',inputProps});const options={serveUrl,composition,inputProps};

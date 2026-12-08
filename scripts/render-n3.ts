@@ -1,3 +1,4 @@
+import {prepareTeachingTimeline} from './prepare-teaching';
 import {bundle} from '@remotion/bundler';
 import {renderMedia,renderStill,selectComposition} from '@remotion/renderer';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
@@ -6,7 +7,7 @@ import {timelineSchema,duration} from '../src/lib/timeline';
 async function main(){
  const preview=process.argv.includes('--preview');
  const out=process.argv.includes('--v4')?'outputs/n3-v4':process.argv.includes('--v3')?'outputs/n3-v3':process.argv.includes('--revision')?'outputs/n3-v2':'outputs/n3';
- const timeline=timelineSchema.parse(JSON.parse(await readFile(preview?'reference/n3/preview.json':'src/video/n3-lesson.json','utf8')));await mkdir(out,{recursive:true});
+ const timeline=prepareTeachingTimeline(JSON.parse(await readFile(preview?'reference/n3/preview.json':'src/video/n3-lesson.json','utf8')));await mkdir(out,{recursive:true});
  const serveUrl=await bundle({entryPoint:path.resolve('src/video/index.ts')});
  const inputProps={timeline};const composition=await selectComposition({serveUrl,id:'DigitalLab',inputProps});const options={serveUrl,composition,inputProps};
  let from=0;for(const scene of timeline.scenes){const offset=from+Math.min(scene.durationInFrames-1,Math.floor(scene.durationInFrames*0.85));await renderStill({...options,frame:offset,output:`${out}/${scene.id}.png`});from+=scene.durationInFrames;}

@@ -1,3 +1,4 @@
+import {prepareTeachingTimeline} from './prepare-teaching';
 import {bundle} from '@remotion/bundler';
 import {renderMedia,renderStill,selectComposition} from '@remotion/renderer';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
@@ -8,7 +9,7 @@ async function main(){
  const revised=process.argv.includes('--revised'),elevenlabs=process.argv.includes('--elevenlabs');
  if(revised&&elevenlabs)throw Error('The 55-slide revision uses Google Kore.');
  const out=revised?'outputs/n2-sem2-vdp1-2026-11-10':elevenlabs?'outputs/n2-sem2-vdp1':'outputs/n2-sem2-vdp1-google';await mkdir(out,{recursive:true});
- const timeline=timelineSchema.parse(JSON.parse(await readFile(revised?'src/video/polynomials-v2-lesson.json':'src/video/polynomials-lesson.json','utf8')));
+ const timeline=prepareTeachingTimeline(JSON.parse(await readFile(revised?'src/video/polynomials-v2-lesson.json':'src/video/polynomials-lesson.json','utf8')));
  const expectedAudio=revised?'polynomials-v2-paced/':elevenlabs?'polynomials-elevenlabs-paced/':'polynomials-paced/';
  if(timeline.scenes.some(s=>s.type!=='polynomials'||!s.audio.startsWith(expectedAudio)))throw Error('Timeline voice does not match this output. Prepare/pace the selected provider before rendering; the other voice export is preserved.');
  const serveUrl=await bundle({entryPoint:path.resolve('src/video/index.ts')});
